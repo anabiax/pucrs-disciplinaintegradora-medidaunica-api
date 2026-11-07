@@ -1,0 +1,23 @@
+# PostgreSQL para desenvolvimento local.
+# A senha abaixo é apenas de desenvolvimento; para trocar, defina POSTGRES_PASSWORD antes de subir.
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: medidaunica-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: medidaunica
+      POSTGRES_USER: medidaunica
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-medidaunica_dev}
+    ports:
+      - "5432:5432"
+    volumes:
+      - medidaunica-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medidaunica -d medidaunica"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  medidaunica-pgdata:
