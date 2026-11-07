@@ -1,0 +1,26 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.log
+publish/
+TestResults/
+
+## IDEs
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.DotSettings.user
+
+## Segredos e ambiente (nunca versionar)
+.env
+*.env.local
+appsettings.Production.json
+appsettings.Local.json
+secrets.json
+
+## Sistema
+.DS_Store
+Thumbs.db
