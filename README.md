@@ -4,6 +4,8 @@ Backend do **MedidaÚnica**, projeto da disciplina integradora de Desenvolviment
 
 O consumidor cadastra **uma única vez** suas medidas (busto, tórax, cintura, quadril, coxa e número do calçado) e recebe um **código de acesso** aleatório no formato `MU-XXXX-XXXX`. Em qualquer e-commerce parceiro, ele informa o código e a loja consulta as medidas por uma **API pública**, sem acesso a dados pessoais.
 
+> **Importante:** o front-end React do MedidaÚnica (repositório `medidaunica-frontend`) consome esta API diretamente do navegador. Para que ele seja utilizável, **esta API precisa estar rodando em `localhost`** (porta `7080`, conforme o passo 5 abaixo) e o front deve ser aberto em `http://localhost:5173`, a origem liberada no CORS em Development. Sem a API no ar, o front não consegue cadastrar, autenticar nem salvar medidas.
+
 ## 1. Tecnologias e versões
 
 | Item | Versão / pacote |
@@ -46,6 +48,9 @@ dotnet ef database update --project src/MedidaUnica.Api
 
 # 5) Rodar a API
 dotnet run --project src/MedidaUnica.Api
+
+# Deixe este terminal aberto: o front só funciona enquanto a API estiver rodando.
+
 ```
 
 Abra **https://localhost:7080/swagger**.
