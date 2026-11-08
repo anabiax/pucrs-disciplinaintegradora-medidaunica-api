@@ -84,7 +84,7 @@ app.UseStatusCodePages(); // 404/405 etc. sem corpo também saem como ProblemDet
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI(options => options.SwaggerEndpoint("/swagger/v1/swagger.json", "MedidaÚnica API v1"));
+    app.UseSwaggerUI(options => options.SwaggerEndpoint("/swagger/v1/swagger.json", "MedidaUnica API v1"));
 }
 
 app.UseCors(PoliticaCors);

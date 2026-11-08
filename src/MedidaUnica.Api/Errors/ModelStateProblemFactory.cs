@@ -29,17 +29,18 @@ public static class ModelStateProblemFactory
         }
 
         var problem = ProblemFactory.CriarValidacao(context.HttpContext, erros);
-        return new ObjectResult(problem)
+        return new JsonResult(problem)
         {
             StatusCode = StatusCodes.Status400BadRequest,
-            ContentTypes = { ProblemFactory.ContentType }
+            ContentType = ProblemFactory.ContentType
         };
     }
 
     private static string MensagemDe(string campo, ModelError erro)
     {
         // Erros de conversão do System.Text.Json chegam em inglês, com detalhes técnicos.
-        if (erro.Exception is not null)
+        if (erro.Exception is not null ||
+            erro.ErrorMessage?.Contains("converted", StringComparison.OrdinalIgnoreCase) == true)
             return campo == "corpo" ? MensagemCorpo : MensagemFormato;
         if (string.IsNullOrWhiteSpace(erro.ErrorMessage))
             return campo == "corpo" ? MensagemCorpo : "Valor inválido.";

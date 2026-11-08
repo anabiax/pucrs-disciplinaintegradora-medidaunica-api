@@ -12,7 +12,7 @@ public static class SwaggerConfiguration
         {
             options.SwaggerDoc("v1", new OpenApiInfo
             {
-                Title = "MedidaÚnica API",
+                Title = "MedidaUnica API",
                 Version = "v1",
                 Description = "Medidas pessoais para compras online: o consumidor cadastra suas medidas uma vez e as lojas consultam por um código de acesso."
             });

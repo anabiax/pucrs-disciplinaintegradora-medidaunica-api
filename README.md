@@ -4,8 +4,6 @@ Backend do **MedidaÚnica**, projeto da disciplina integradora de Desenvolviment
 
 O consumidor cadastra **uma única vez** suas medidas (busto, tórax, cintura, quadril, coxa e número do calçado) e recebe um **código de acesso** aleatório no formato `MU-XXXX-XXXX`. Em qualquer e-commerce parceiro, ele informa o código e a loja consulta as medidas por uma **API pública**, sem acesso a dados pessoais.
 
-> **Estado desta entrega:** os testes automatizados (xUnit) ainda **não** foram implementados; ficam para a próxima etapa. A seção [Como testar](#5-como-testar) explica como exercitar a API enquanto isso.
-
 ## 1. Tecnologias e versões
 
 | Item | Versão / pacote |
@@ -17,8 +15,6 @@ O consumidor cadastra **uma única vez** suas medidas (busto, tórax, cintura, q
 | Hash de senha | `BCrypt.Net-Next` 4.0.3 |
 | OpenAPI/Swagger | `Swashbuckle.AspNetCore` 6.9.0 |
 | Banco de dados | PostgreSQL 17 (Docker) |
-
-Se você tiver apenas o .NET 8 instalado, troque `<TargetFramework>` para `net8.0` e as versões `10.0.*` dos pacotes Microsoft/Npgsql para `8.0.*` em `src/MedidaUnica.Api/MedidaUnica.Api.csproj`.
 
 ## 2. Pré-requisitos
 
@@ -40,7 +36,8 @@ docker compose up -d
 # 3) Configurar os segredos (user-secrets; nada disso vai para o Git)
 cd src/MedidaUnica.Api
 dotnet user-secrets set "ConnectionStrings:Default" "Host=localhost;Port=5432;Database=medidaunica;Username=medidaunica;Password=medidaunica_dev"
-dotnet user-secrets set "Jwt:Key" "$(openssl rand -base64 48)"     # PowerShell: veja a observação abaixo
+dotnet user-secrets set "Jwt:Key" ([Convert]::ToBase64String((1..48 | ForEach-Object { Get-Random -Maximum 256 })))     
+
 cd ../..
 
 # 4) Gerar a migration inicial (apenas na primeira vez) e aplicar no banco
@@ -51,7 +48,7 @@ dotnet ef database update --project src/MedidaUnica.Api
 dotnet run --project src/MedidaUnica.Api
 ```
 
-Abra **https://localhost:7080/swagger** (ou http://localhost:5080/swagger).
+Abra **https://localhost:7080/swagger**.
 
 Observações:
 
@@ -86,10 +83,8 @@ A API não inicia sem `ConnectionStrings:Default` e `Jwt:Key` e informa qual con
 
 ## 5. Como testar
 
-Os testes automatizados (unitários e de integração) **ainda não foram criados**. Por enquanto, valide pelo Swagger seguindo o fluxo da seção 3 ou com `curl`:
-
 ```bash
-BASE=http://localhost:5080/api/v1
+BASE=http://localhost:7080/api/v1
 curl -s -X POST $BASE/auth/cadastro -H 'Content-Type: application/json' \
   -d '{"nome":"Ana","email":"ana@email.com","senha":"senhaSegura123"}'
 TOKEN=$(curl -s -X POST $BASE/auth/login -H 'Content-Type: application/json' \

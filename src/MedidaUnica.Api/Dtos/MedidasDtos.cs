@@ -9,42 +9,42 @@ public class MedidasRequest
     /// <example>92.0</example>
     [Display(Name = "busto")]
     [Required(ErrorMessage = Mensagens.Obrigatorio)]
-    [Range(30, 200, ErrorMessage = Mensagens.Faixa)]
+    [Range(typeof(decimal), "30", "200", ErrorMessage = Mensagens.Faixa)]
     [CasasDecimais(1)]
     public decimal? Busto { get; init; }
 
     /// <example>88.0</example>
     [Display(Name = "tórax")]
     [Required(ErrorMessage = Mensagens.Obrigatorio)]
-    [Range(30, 200, ErrorMessage = Mensagens.Faixa)]
+    [Range(typeof(decimal), "30", "200", ErrorMessage = Mensagens.Faixa)]
     [CasasDecimais(1)]
     public decimal? Torax { get; init; }
 
     /// <example>74.0</example>
     [Display(Name = "cintura")]
     [Required(ErrorMessage = Mensagens.Obrigatorio)]
-    [Range(30, 200, ErrorMessage = Mensagens.Faixa)]
+    [Range(typeof(decimal), "30", "200", ErrorMessage = Mensagens.Faixa)]
     [CasasDecimais(1)]
     public decimal? Cintura { get; init; }
 
     /// <example>100.5</example>
     [Display(Name = "quadril")]
     [Required(ErrorMessage = Mensagens.Obrigatorio)]
-    [Range(30, 200, ErrorMessage = Mensagens.Faixa)]
+    [Range(typeof(decimal), "30", "200", ErrorMessage = Mensagens.Faixa)]
     [CasasDecimais(1)]
     public decimal? Quadril { get; init; }
 
     /// <example>58.0</example>
     [Display(Name = "coxa")]
     [Required(ErrorMessage = Mensagens.Obrigatorio)]
-    [Range(20, 100, ErrorMessage = Mensagens.Faixa)]
+    [Range(typeof(decimal), "20", "100", ErrorMessage = Mensagens.Faixa)]
     [CasasDecimais(1)]
     public decimal? Coxa { get; init; }
 
     /// <example>37.5</example>
     [Display(Name = "número do calçado")]
     [Required(ErrorMessage = Mensagens.Obrigatorio)]
-    [Range(20, 52, ErrorMessage = Mensagens.Faixa)]
+    [Range(typeof(decimal), "20", "52", ErrorMessage = Mensagens.Faixa)]
     [MultiploDe(0.5)]
     public decimal? NumeroCalcado { get; init; }
 }
