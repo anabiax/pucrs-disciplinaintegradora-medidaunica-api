@@ -306,3 +306,64 @@ src/MedidaUnica.Api/
 - `main`: versão estável, atualizada apenas por *merge* de uma `feature/*` revisada.
 - `feature/fase-1`: desenvolvimento desta fase (a entrega é o último commit desta branch).
 - Commits pequenos e descritivos, um por etapa (estrutura → modelo de dados → autenticação → medidas e código → API pública → documentação).
+
+## 🤖 Desenvolvimento Assistido por IA
+
+> **Transparência:** este projeto (**API**) foi desenvolvido com apoio intensivo de Inteligência Artificial, em conjunto com o repositório [`pucrs-disciplinaintegradora-medidaunica-web`](https://github.com/anabiax/pucrs-disciplinaintegradora-medidaunica-web). A IA atuou como parceira de desenvolvimento; **as decisões de produto, a revisão do código e a responsabilidade final são humanas**.
+
+### Por que desenvolver com IA?
+
+A IA já faz parte da rotina de quem trabalha com tecnologia. Mais do que "pedir código", o mercado vem consolidando um jeito de trabalhar em que o profissional **especifica, orquestra, revisa e valida**, enquanto a IA acelera a execução. Este projeto foi usado como laboratório para treinar essa prática de ponta a ponta, em um contexto acadêmico (PUCRS – Disciplina Integradora), mas seguindo abordagens que já são adotadas em times reais.
+
+**Objetivos de aprendizagem:**
+
+- Praticar **desenvolvimento orientado a especificação** (*spec-driven development*): descrever telas, fluxos e comportamentos antes de gerar código.
+- Treinar **engenharia de contexto e de prompts**: dar à IA o contexto certo, incluindo o contrato da API e as convenções do front-end.
+- Usar **skills e instruções reutilizáveis** para padronizar componentes, estilo e boas práticas.
+- Medir **velocidade de entrega** sem abrir mão de qualidade, mantendo o humano no controle (*human-in-the-loop*).
+- Desenvolver **senso crítico** para revisar, testar e corrigir o que a IA produz.
+
+### Como a IA foi usada (fluxo de trabalho)
+
+```
+Especificação  →  Plano  →  Implementação  →  Revisão  →  Testes  →  Documentação
+   (humano)      (humano    (IA, com         (humano +    (IA gera,   (IA rascunha,
+                  + IA)      contexto)         IA)        humano valida) humano aprova)
+```
+
+1. **Especificação:** telas, fluxos de usuário, estados (carregando, vazio, erro) e critérios de aceite descritos antes da codificação.
+2. **Integração com a API:** o contrato do repositório da API serve de referência para a IA gerar o consumo dos endpoints de forma consistente.
+3. **Implementação:** a IA gera componentes e páginas tarefa a tarefa, seguindo padrões de código e de interface definidos pelo projeto.
+4. **Revisão:** todo trecho gerado é lido, questionado e, quando necessário, refeito. Nada entra sem entendimento.
+5. **Testes e usabilidade:** validação dos fluxos principais, responsividade e acessibilidade com apoio da IA para gerar cenários.
+6. **Documentação:** README e instruções de execução são rascunhados pela IA e revisados por humanos.
+
+### Conceitos de IA colocados em prática
+
+| Conceito | O que significa | Como foi aplicado neste projeto |
+|---|---|---|
+| **Especificação (spec-driven)** | A especificação é a fonte da verdade; o código é consequência | Descrição de telas, fluxos e critérios de aceite antes de gerar a interface |
+| **Engenharia de contexto** | Entregar à IA somente o contexto relevante, bem estruturado | Contrato da API, estrutura de pastas e convenções do front-end compartilhados com a IA |
+| **Human-in-the-loop** | O humano aprova, corrige e decide nos pontos críticos | Revisão de cada entrega; decisões de UX e de arquitetura tomadas por pessoas |
+| **Verificação** | Confiança vem de evidência, não da aparência do código | Execução da aplicação, testes dos fluxos e checagem de acessibilidade e responsividade |
+| **Iteração curta** | Ciclos pequenos reduzem erro e retrabalho | Tarefas pequenas, commits frequentes, ajuste de prompt a cada rodada |
+| **Rastreabilidade** | Poder mostrar o que foi feito e como |
+
+### Ferramentas utilizadas
+
+- **Assistente(s) de IA:** `[Claude Code, Gemini, Copilot]`
+- **Ambiente de desenvolvimento:** `[VS Code, Visual Studio, terminal]`
+
+### Responsabilidade e boas práticas
+
+- Todo código gerado foi **lido, entendido e validado** por quem assina o projeto.
+- **Dados sensíveis, credenciais e chaves** não são compartilhados com ferramentas de IA nem versionados no repositório.
+- Interface revisada quanto a **acessibilidade, responsividade e tratamento de erros**.
+- A IA pode errar ou "alucinar": por isso a ênfase em especificação, testes e revisão.
+
+### Aprendizados
+
+- **O que funcionou bem:** `[Geração de código. Com a especificação clara e o contexto certo, a IA produziu endpoints, regras e estruturas rapidamente, o que liberou tempo para revisar e decidir.]`
+- **Onde a IA errou ou precisou de correção:** `[o fluxo de navegação entre as telas, no repositório Web, foi corrigido algumas vezes. Isso reforçou que fluxos que cruzam partes do sistema precisam estar bem descritos na especificação, inclusive no que a API precisa entregar para sustentá-los.]`
+- **O que faria diferente:** `[descrever os fluxos de ponta a ponta na especificação desde o início, alinhando contrato da API e telas, e validar a integração logo nas primeiras entregas. Também transformar as correções recorrentes em instruções ou skills reutilizáveis para a IA não repetir os mesmos erros.]`
+- **Principal lição:** a qualidade do resultado depende mais da clareza da especificação e da disciplina de revisão do que do modelo usado.
